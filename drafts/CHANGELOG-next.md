@@ -3,6 +3,7 @@
 # Changelog – global agent rules
 
 - Unreleased:
+  - Shared infrastructure (the user's domains, DNS, Cloudflare firewall rules, tokens and shared keys) is handled by the trythis-infra session; other projects ask there first (AR-040).
   - Language rule made its own prominent point: always answer in Swedish, also when everything read is in English and after a long session or a summary (AR-038).
   - WEB.md: Claude artifacts and example pages are design references, not the source of a theme; use the shared theme repo if it exists, otherwise ask before making a one-time copy and record its origin in HANDOFF.md (AR-037).
 - 1.14 (2026-11-18):
