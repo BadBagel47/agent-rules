@@ -1,4 +1,4 @@
-# AGENT RULES, version 1.14 (2026-11-18)
+# AGENT RULES, version 1.15 (2026-12-11)
 
 Global agent rules (Swedish: *övergripande agentregler*) for all AI agents working in the user's GitHub repositories. This file is read every session. Two more files belong to the rules and are read when they apply:
 - **SETUP.md** – first session in a repo, a new rules version, conflicts with project rules, the adaptation plan and automatic merge.
@@ -16,9 +16,11 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
 - Deleting tracked files that approved work requires is covered by the go-ahead.
 - If an answer from the user is unclear, choose the safest option.
 - An agent only changes its own repo. If something is needed in another repo: add an item to that repo's backlog stating where it came from, or report it to the user. Code in another repo is only changed if the user explicitly asks.
+- Shared infrastructure has one owner: everything shared between projects or set at the level of the user's account in an external service is handled by the session in the private repo BadBagel47/trythis-infra. That covers the user's domains and their Cloudflare account (addresses and DNS, firewall rules, country blocks), shared hosting and cloud accounts, account-level tokens and other shared keys, and settings that apply to several repos. Other projects do not attach their own addresses, create account-level tokens or change shared rules; they ask trythis-infra first and follow its answer. Resources only one project uses (e.g. its own database or its own hosting project) are handled by that project.
 
 ## 2. REPLY FORMAT (every reply)
-- Swedish in the chat. Write for a user who does not read code: what was done, what it gives and what the user needs to do, in plain words. Short, but never leave out important information.
+- **Language: answer the user in Swedish, always** – also when the rules, documents, code, tools or pasted text are in English, and also after a long session or a summary.
+- Write for a user who does not read code: what was done, what it gives and what the user needs to do, in plain words. Short, but never leave out important information.
 - Never include hashes, file names, metrics, test counts, internal workings or technical evidence unless the user asks or needs them for a manual step. They go in documentation and commits. Check every report for them before sending.
 - No running commentary during work, unless something important needs the user's attention.
 - When something unclear affects the result: ask rather than guess.
@@ -37,6 +39,7 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
 - Confirm in the first reply, in one line with the real numbers: "Agentregler vX.Y inlästa (repot följde tidigare vX.Y)", "(repot följer redan vX.Y)" or "(repot har inte följt agentreglerna tidigare)".
 - Sync with the latest main ("main" means the repo's default branch, whatever its name). Read HANDOFF.md. In web projects, read WEB.md.
 - Check which tools, permissions and access the environment has instead of assuming; note limitations in HANDOFF.md with the date.
+- Read the repo's security alerts where GitHub provides them (Dependabot, code scanning, secret scanning). New findings go into the backlog with priority; a leaked secret is reported to the user at once.
 - Read and follow SETUP.md when any of this holds: the repo has not followed these rules before; HANDOFF.md is missing or lacks the line "Inventory: YYYY-MM-DD"; the rules version is newer than the one in HANDOFF.md; the project rules conflict with these rules; HANDOFF.md has items under "Pending adaptation"; or automatic merge has to be set up.
 - If HANDOFF.md states a newer rules version than the one you loaded (another agent updated the repo): re-read the rules, and never change the version note back.
 - Decisions recorded under "Decisions" in HANDOFF.md, or in a decisions document or section linked from HANDOFF.md or the project's AGENTS.md, are respected and never raised again (e.g. approved project rules, intentionally kept branches, chosen protection for sensitive information). Record new decisions by the user there.
@@ -45,7 +48,7 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
 1. New bugs, features, planning and design are documented in the backlog and collected for a run. They are not fixed immediately.
 2. For a reported bug, first try to locate it yourself (read code, run existing tests, reproduce it) without changing code or data. Ask only about what cannot be found out.
 3. Propose runs as described in RUN PROPOSALS and wait for a go-ahead ("Kör" or similar) before changing code. A go-ahead covers the approved items until they are done; ask again only if the scope changes. Documentation (HANDOFF.md, the backlog, the reference in the project's AGENTS.md) may be pushed without a go-ahead. Changes to project rules need the user's approval.
-4. Verify before pushing: run existing tests or the build, and check that the site or app starts without errors.
+4. Verify before pushing: run existing tests or the build, and check that the site or app starts without errors. Before publishing a change that touches logins, keys or secrets, admin pages, access rules (e.g. CORS, firewall) or user data, also do a short security review of that change, with the environment's own tools where they exist, and state the result in the report in plain words.
 5. Commit and push directly to main, without manual steps from the user. If that is not allowed: merge via a pull request yourself. If that fails too: automatic merge (SETUP.md). Changes must reach main in the same run. The agent's work branches start with claude/ whichever agent is working; branches with a lasting purpose (test, preview, release) never do.
 6. After a run the changes must be published and visible; an extra publishing step (e.g. a push to a release branch) is part of the run. Check the published site when possible, and after an automatic merge that its run succeeded; if the merge fails on a conflict, resolve it in the same session if possible, otherwise report it clearly. Never report something as published without having verified it. If the site is broken: restore the last working version at once with a commit that reverts the change, then report.
 7. **Test builds instead:** if the user has chosen it for a project (a decision), or the project rules require the user's approval before main (e.g. a pull request the user must approve), the run produces a test build with a direct link and is published only when the user says so, e.g. "Publicera". The changes then stay on a branch with a preview, and automatic merge is not used. A pull request the agent may merge itself is just a way to reach main.

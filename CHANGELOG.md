@@ -1,5 +1,10 @@
 # Changelog – global agent rules
 
+- 1.15 (2026-12-11):
+  - Security: before publishing a change that touches logins, keys, admin pages, access rules or user data, the agent does a short security review of it and reports the result; GitHub security alerts are read at session start; SETUP.md: the repo's security settings (Dependabot alerts, secret scanning with push protection, CodeQL for public repos) are checked once per repo (AR-039).
+  - Shared infrastructure (everything shared between projects or set at account level: the user's domains, DNS, Cloudflare, shared hosting and cloud accounts, account-level tokens and shared keys, settings for several repos) is handled by the trythis-infra session; other projects ask there first, and keep handling resources only they use (AR-040).
+  - Language rule made its own prominent point: always answer in Swedish, also when everything read is in English and after a long session or a summary (AR-038).
+  - WEB.md: Claude artifacts and example pages are design references, not the source of a theme; use the shared theme repo if it exists, otherwise ask before making a one-time copy and record its origin in HANDOFF.md (AR-037).
 - 1.14 (2026-11-18):
   - From the simulation: repos may extend the auto-merge template with checks before the merge; "Pending adaptation" triggers SETUP.md; old fully merged work branches are removed at session start (archive template deletes merged branches without a tag and can be triggered from a claude/ branch) (AR-036).
   - Slimmed rules with unchanged meaning: AGENTS.md holds what is needed every session (about 3,100 words instead of 5,000); setup, inventory, new versions, the adaptation plan and automatic merge moved to SETUP.md, read only when needed; each rule in one place (AR-032).

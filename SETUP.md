@@ -17,6 +17,7 @@ Part of the global agent rules (AGENTS.md). Read when AGENTS.md says so: first s
 - Go through: all branches, open pull requests and Issues, existing documentation (bug lists, TODO, handoff, whatever the file name or language, not only on main), and how the repo is published (branch, Action or external service).
 - Check branches other than main and the git history for sensitive information (e.g. data removed from main but left on old branches) and flag it. Do a brief review of laws and regulations; findings go into the backlog.
 - Branches with work never merged into main: first check whether the content already exists in main (e.g. squash-merged), using enough history, not a shallow clone. Group similar branches. They go into the adaptation plan (merge, keep or delete).
+- Security settings, once per repo (in the inventory, or when adapting to a new rules version if not done before): check that Dependabot alerts, secret scanning with push protection and, for public repos, CodeQL default setup are on. Ask the user to turn on what is missing, with ready-made steps and direct links, and record the result in HANDOFF.md.
 - Record "Inventory: YYYY-MM-DD" and the publishing method in HANDOFF.md. After that, read selectively.
 
 ## 3. New rules version
