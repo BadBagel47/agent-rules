@@ -3,6 +3,7 @@
 # Changelog – global agent rules
 
 - Unreleased:
+  - Security: before publishing a change that touches logins, keys, admin pages, access rules or user data, the agent does a short security review of it and reports the result; GitHub security alerts are read at session start; SETUP.md: the repo's security settings (Dependabot alerts, secret scanning with push protection, CodeQL for public repos) are checked once per repo (AR-039).
   - Shared infrastructure (everything shared between projects or set at account level: the user's domains, DNS, Cloudflare, shared hosting and cloud accounts, account-level tokens and shared keys, settings for several repos) is handled by the trythis-infra session; other projects ask there first, and keep handling resources only they use (AR-040).
   - Language rule made its own prominent point: always answer in Swedish, also when everything read is in English and after a long session or a summary (AR-038).
   - WEB.md: Claude artifacts and example pages are design references, not the source of a theme; use the shared theme repo if it exists, otherwise ask before making a one-time copy and record its origin in HANDOFF.md (AR-037).
