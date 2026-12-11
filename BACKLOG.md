@@ -11,6 +11,7 @@ Proposals for changes to the global agent rules (AGENTS.md).
 | ID | Status | Description | Source |
 |---|---|---|---|
 | AR-041 | Förslag (parkerad 2026-12-11) | Sessions cannot always message each other: the auto mode classifier blocked a status reply from agent-rules to trythis-infra, although the owner allows such messages. Proposal: each repo adds an allow rule for the cross-session send_message tool to its committed Claude Code settings, so sessions can answer each other without being stopped. Only sessions with a single repo read those settings; the rule grants no other access. Parked by the owner. | Owner via agent-rules session, 2026-12-11 |
+| AR-042 | I utkast | WEB.md: arrows and similar symbols in interface text sit visibly too low (a travel app showed "byte: läge A → B" with the arrow below the middle of the text), because fonts draw them at another height or devices take them from a fallback font. New point: prefer an SVG icon centred on the text; if a text character is kept, wrap it and nudge it vertically, checked in the fonts actually used on Android and iPhone; meaningful symbols get a text alternative. | User with screenshot, 2026-12-11 |
 
 ## Published / declined
 
