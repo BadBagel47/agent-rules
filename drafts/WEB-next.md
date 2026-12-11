@@ -121,6 +121,6 @@ The user wants every web interface to be of top professional quality. The style 
 - **Text:** short, plain and consistent wording in the project language; buttons say what happens ("Spara", not "OK").
 - **Responsive:** works from 320 px wide phones to large screens, mobile first, never sideways scrolling by mistake.
 - **Fast and stable:** quick first view, optimised images, and space reserved for images and dynamic content so nothing jumps.
-- **Motion:** short (about 150–300 ms) and purposeful, never decoration that delays the user.
+- **Motion that feels modern:** use animation wherever it helps the user understand what happens, so the interface feels alive and current: panels, menus and dialogs that open and close, moving between views (the View Transitions API where supported), items added to or removed from lists, content that loads (skeletons instead of jumps), and a small response when a button is pressed. Keep it short (about 150–300 ms), with easing (ease-out when something appears, ease-in when it leaves), animate only `transform` and `opacity` so it stays smooth on phones, and never make the user wait for decoration. Reduced motion (point 7) always applies.
 
 **Before reporting:** look at the result as screenshots at phone and computer width (and in the dark theme if there is one), go through the quality bar above, and fix what falls short. Say in the report in plain words what was checked and what has not been tried on a real device.
