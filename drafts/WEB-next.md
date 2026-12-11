@@ -46,12 +46,13 @@ select:not([multiple]):not([size]) {
   1. If the shared theme repo exists: use it, connected the way it is meant to be, and only in the project that asked for it.
   2. If it does not exist yet: say so, and ask whether the user wants a one-time copy. If yes: record in HANDOFF.md where the copy came from and when, so it can be replaced by the shared theme later.
 
-## 4. Arrows and symbols at the right height
+## 4. Arrows, symbols and text at the right height
 Text characters such as arrows and symbols (→ ← ↔ › » • × ✓) often sit too low or too high next to the text, because the font draws them at another height or the device takes them from a fallback font, which differs between Android, iPhone and computers. In interface text (buttons, labels, summaries, e.g. "byte: A → B") they must look centred on the text.
 - Prefer an SVG icon, sized to the text and centred with `vertical-align`, in the text colour (`currentColor`), as for the dropdown arrow above.
 - If a text character is kept: wrap it in a span and move it to the middle of the text with a small vertical nudge. The right amount depends on the font, so check it visually in the fonts actually used.
 - A symbol that carries meaning (e.g. the arrow in "A → B") also gets a text alternative for screen readers; a purely decorative one gets `aria-hidden="true"`.
 - Check on a phone-sized screen, preferably on both Android and iPhone, since the fallback fonts differ.
+- Text in small badges and buttons (e.g. a line number in a coloured pill) often sits a little too high or low. Centre it with flexbox and equal padding above and below; where the browser supports it, `text-box: trim-both cap alphabetic` trims the font's extra space so the text sits exactly in the middle.
 
 ```css
 /* SVG icon inline with text, centred on the text */
@@ -59,4 +60,46 @@ Text characters such as arrows and symbols (→ ← ↔ › » • × ✓) often
 
 /* Text symbol nudged to the middle of the text; adjust per font */
 .sym { position: relative; top: -0.08em; }
+
+/* Text centred in badges and buttons */
+.badge { display: inline-flex; align-items: center; justify-content: center; text-box: trim-both cap alphabetic; }
+```
+
+## 5. Numbers and words
+- **Numbers that do not jump:** times, counters, prices and table columns use digits of equal width, so the text does not shift when the numbers change.
+- **Number and unit together:** a non-breaking space (`&nbsp;`, or `\u00A0` in generated text) between a number and its unit or label (e.g. "37 h", "3 min", "10 kr"), so they never end up on separate lines.
+- **Long words:** Swedish compound words overflow on narrow screens. Set the page language (`<html lang="sv">`, or the project language) and allow hyphenation in body text and narrow components; let long strings such as addresses and links wrap.
+
+```css
+.time, .price, .counter, td { font-variant-numeric: tabular-nums; }
+p, li, .card { hyphens: auto; -webkit-hyphens: auto; }
+body { overflow-wrap: break-word; }
+```
+
+## 6. Mobile basics
+- **No zoom when tapping a text field:** iPhone zooms in when a field's text is smaller than 16 px and does not zoom back. Give `input`, `select` and `textarea` at least 16 px text. Never block zooming in the viewport tag (`maximum-scale=1`, `user-scalable=no`) to hide the problem.
+- **Full height without the address bar:** use `100dvh` instead of `100vh` for full-screen heights, with `100vh` first as a fallback, so the bottom edge is not hidden behind the browser's bars.
+- **Notches and the home bar (only when the page fills the whole screen,** e.g. with `viewport-fit=cover` or when it can be added to the home screen as an app): keep content clear with `env(safe-area-inset-*)` padding.
+- **Hover only with a mouse:** hover effects go inside `@media (hover: hover)`, so a button does not stay in its hover state after a tap on a touch screen.
+- **The right keyboard and autofill:** fields use the right type or `inputmode` (e-mail, phone, URL, digits; codes and PINs use `inputmode="numeric"`, not `type="number"`), an `autocomplete` value where it fits (name, e-mail, address, one-time code), and `enterkeyhint` where the Enter key does something specific (search, send).
+- **Browser bar and dark mode:** `<meta name="theme-color">` in the project's own main colour, one per theme if there are light and dark themes. Projects with a dark theme also set `color-scheme`, so scrollbars and form fields follow the theme.
+- **Long press on buttons (buttons and similar controls only, never text or links):** a long press must not select text or open the system menu.
+
+```css
+input, select, textarea { font-size: max(16px, 1em); }
+.screen { min-height: 100vh; min-height: 100dvh; }
+.app-bar { padding-bottom: env(safe-area-inset-bottom); }
+@media (hover: hover) { .button:hover { /* hover style */ } }
+:root { color-scheme: light dark; } /* only the themes the project has */
+button, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+```
+
+## 7. Accessibility basics
+- **Tap targets:** buttons, links and controls can be tapped on an area of at least about 44 × 44 px. Enlarge the area with padding or an invisible larger hit area, without changing the look.
+- **Reduced motion (only when the project has animations):** users who have turned off animations on their device get none, or only short fades, on the page as well, including smooth scrolling.
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 ```

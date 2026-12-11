@@ -4,6 +4,7 @@
 
 - Unreleased:
   - WEB.md: arrows and symbols in interface text (→ › • × ✓ …) must look centred on the text: prefer an SVG icon, otherwise nudge the character vertically and check in the fonts actually used, on Android and iPhone; meaningful symbols get a text alternative (AR-042).
+  - WEB.md: common web fixes as new points: text centred in badges and buttons; numbers of equal width, number and unit kept together, hyphenation of long words; no zoom when tapping text fields, full height with dvh, notches and the home bar (full-screen pages only), hover only with a mouse, right keyboard and autofill, browser bar colour and dark mode, no text selection on long press of buttons; tap targets of about 44 px and reduced motion (projects with animations only) (AR-043).
 - 1.15 (2026-12-11):
   - Security: before publishing a change that touches logins, keys, admin pages, access rules or user data, the agent does a short security review of it and reports the result; GitHub security alerts are read at session start; SETUP.md: the repo's security settings (Dependabot alerts, secret scanning with push protection, CodeQL for public repos) are checked once per repo (AR-039).
   - Shared infrastructure (everything shared between projects or set at account level: the user's domains, DNS, Cloudflare, shared hosting and cloud accounts, account-level tokens and shared keys, settings for several repos) is handled by the trythis-infra session; other projects ask there first, and keep handling resources only they use (AR-040).
