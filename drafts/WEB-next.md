@@ -103,3 +103,24 @@ button, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 ```
+
+## 8. Professional UI and UX
+The user wants every web interface to be of top professional quality. The style may vary between projects; the quality may not.
+- **Design direction:** follow the project's existing design. For a new project, or a new major view without an established design, propose a direction (look, colours, typefaces, tone) with a recommendation and let the user choose; record the choice as a decision.
+- **Existing projects:** this point applies to everything the agent builds or changes. Existing views are not redesigned without the user's go-ahead; clear shortcomings found go into the backlog as proposals.
+
+**Quality bar**
+- **Clear hierarchy:** each view has one obvious main action, visually strongest; secondary actions are quieter. The most important information comes first.
+- **Spacing and alignment:** one spacing scale (e.g. steps of 4 or 8 px) used consistently, generous white space, edges that line up.
+- **Typography:** at most two typefaces, a small set of text sizes, body text at least 16 px on mobile, line length about 45–75 characters, line height about 1.4–1.6.
+- **Colour:** a limited palette where each colour has a role. Text contrast at least WCAG AA (4.5:1, 3:1 for large text and interface parts). Never colour alone to carry meaning.
+- **Consistency:** the same kind of element looks and behaves the same everywhere: reuse components, one icon set (SVG), the same corner radii and shadows.
+- **Every state designed:** pressed, focused and disabled; loading, empty, error and success. No blank screens and no unstyled browser defaults left by mistake.
+- **Feedback:** every action gives a visible response at once. Destructive actions can be undone, or ask first when undo is not possible.
+- **Forms:** visible labels (not only placeholders), errors next to the field in plain words that say how to fix it, and entered data kept when something fails.
+- **Text:** short, plain and consistent wording in the project language; buttons say what happens ("Spara", not "OK").
+- **Responsive:** works from 320 px wide phones to large screens, mobile first, never sideways scrolling by mistake.
+- **Fast and stable:** quick first view, optimised images, and space reserved for images and dynamic content so nothing jumps.
+- **Motion:** short (about 150–300 ms) and purposeful, never decoration that delays the user.
+
+**Before reporting:** look at the result as screenshots at phone and computer width (and in the dark theme if there is one), go through the quality bar above, and fix what falls short. Say in the report in plain words what was checked and what has not been tried on a real device.
