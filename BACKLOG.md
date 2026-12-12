@@ -11,6 +11,7 @@ Proposals for changes to the global agent rules (AGENTS.md).
 | ID | Status | Description | Source |
 |---|---|---|---|
 | AR-041 | Förslag (parkerad 2026-12-11) | Sessions cannot always message each other: the auto mode classifier blocked a status reply from agent-rules to trythis-infra, although the owner allows such messages. Proposal: each repo adds an allow rule for the cross-session send_message tool to its committed Claude Code settings, so sessions can answer each other without being stopped. Only sessions with a single repo read those settings; the rule grants no other access. Parked by the owner. | Owner via agent-rules session, 2026-12-11 |
+| AR-046 | Förslag | Shared design has one owner, like shared infrastructure (AR-040). Proposal: the session in the repo BadBagel47/trythis-design owns the shared base design, its themes (e.g. the glass theme) and the playground page. Projects do not change the base design or its themes themselves; they propose changes to the design session and follow its answer. trythis-infra still handles the address. Add only once the design session exists, so the rule points at something real. | User, 2026-12-12 |
 
 ## Published / declined
 
