@@ -4,7 +4,7 @@
 
 - Unreleased:
   - Shared design has one owner: the base design, its themes and the playground are handled by the trythis-design session; projects propose changes there (AR-046).
-  - No filler text: no marketing phrases, slogans, welcome texts, repeated introductions, explanations of the obvious, invented content or decorative emoji unless the user asks; existing filler goes into the backlog (AR-047).
+  - No filler text: no marketing phrases, slogans, welcome texts, repeated introductions or explanations of the obvious; emoji only where they suit the design; existing filler goes into the backlog. Nothing invented unless the user asks: needed reviews, quotes and the like are clearly marked placeholders, listed in the backlog and never presented as real (AR-047).
 - 1.16 (2026-12-12):
   - WEB.md: arrows and symbols in interface text (→ › • × ✓ …) must look centred on the text: prefer an SVG icon, otherwise nudge the character vertically and check in the fonts actually used, on Android and iPhone; meaningful symbols get a text alternative (AR-042).
   - WEB.md: common web fixes as new points: text centred in badges and buttons; numbers of equal width, number and unit kept together, hyphenation of long words; no zoom when tapping text fields, full height with dvh, notches and the home bar (full-screen pages only), hover only with a mouse, right keyboard and autofill, browser bar colour and dark mode, no text selection on long press of buttons; tap targets of about 44 px and reduced motion (projects with animations only) (AR-043).
