@@ -106,7 +106,7 @@ button, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-
 
 ## 8. Professional UI and UX
 The user wants every web interface to be of top professional quality. The style may vary between projects; the quality may not.
-- **Design direction:** follow the project's existing design. For a new project, or a new major view without an established design, propose a direction (look, colours, typefaces, tone) with a recommendation and let the user choose; record the choice as a decision.
+- **Design direction:** follow the project's existing design. A project with its own design (point 9) and no established look yet, or a new major view without one, gets a proposed direction (look, colours, typefaces, tone) with a recommendation, and the user chooses; record the choice as a decision.
 - **Existing projects:** this point applies to everything the agent builds or changes. Existing views are not redesigned without the user's go-ahead; clear shortcomings found go into the backlog as proposals.
 
 **Quality bar**
@@ -124,3 +124,10 @@ The user wants every web interface to be of top professional quality. The style 
 - **Motion that feels modern:** use animation wherever it helps the user understand what happens, so the interface feels alive and current: panels, menus and dialogs that open and close, moving between views (the View Transitions API where supported), items added to or removed from lists, content that loads (skeletons instead of jumps), and a small response when a button is pressed. Keep it short (about 150–300 ms), with easing (ease-out when something appears, ease-in when it leaves), animate only `transform` and `opacity` so it stays smooth on phones, and never make the user wait for decoration. Reduced motion (point 7) always applies.
 
 **Before reporting:** look at the result as screenshots at phone and computer width (and in the dark theme if there is one), go through the quality bar above, and fix what falls short. Say in the report in plain words what was checked and what has not been tried on a real device.
+
+## 9. Base design or own design
+- **One choice per project:** a new web project, or an existing one without an established design, chooses once between the shared base design and its own design. Ask the user, and record the choice as a decision. Projects that already have a design keep it and are not asked.
+- **Base design:** the user's shared, modern base design for projects that do not need a look of their own. It is linked at a fixed version from its shared address under trythis.one (the repo and address are listed in trythis-infra). Do not restyle it; project-specific parts use its colours, sizes and components. Changes the base design needs are proposed in its own repo's backlog, not patched in the project. Moving to a newer version is a backlog item like any other.
+- **Own design:** follows point 8.
+- **In both cases:** build with Chrome's Modern Web Guidance (https://developer.chrome.com/docs/modern-web-guidance) for how things are built, through the agent's skill or plugin for it when the environment has one, otherwise by reading the guides. It covers technique, not look, so it never changes the design. Target what works in all common browsers (Baseline "widely available") unless the project has decided otherwise, and give newer features a fallback. All points above apply; the base design already includes them.
+- **Until the base design exists:** say so, and let the user choose between their own design and waiting.
