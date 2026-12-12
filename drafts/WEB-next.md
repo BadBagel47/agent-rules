@@ -43,7 +43,7 @@ select:not([multiple]):not([size]) {
 ## 3. Shared look and theme
 - The user's Claude artifacts and example pages (e.g. a glass-effect example page) are demos and design references, not the source of a theme. Never copy one into a repo as the project's look without asking.
 - When the user asks for a shared look by name (e.g. "glastemat"):
-  1. If the shared theme repo exists: use it, connected the way it is meant to be, and only in the project that asked for it.
+  1. Shared themes are variants of the base design and live in the same design repo (point 9). If the theme exists there: use it, connected the way it is meant to be, and only in the project that asked for it.
   2. If it does not exist yet: say so, and ask whether the user wants a one-time copy. If yes: record in HANDOFF.md where the copy came from and when, so it can be replaced by the shared theme later.
 
 ## 4. Arrows, symbols and text at the right height
