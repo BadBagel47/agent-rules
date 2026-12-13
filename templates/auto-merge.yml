@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - 'claude/**'
+      - 'codex/**'
+      - 'copilot/**'
+      - 'gemini/**'
 
 permissions:
   contents: write

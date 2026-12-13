@@ -3,7 +3,7 @@ name: Archive branches
 # Template from BadBagel47/agent-rules (based on the bricks workflow).
 # Use when the agent cannot delete branches or push tags itself. List the
 # branches to remove, one per line, in .github/archive-branches.txt and push
-# that file (to main, or to the agent's own claude/ branch).
+# that file (to main, or to the agent's own work branch).
 # A branch that is fully merged into the default branch is deleted without a
 # tag, since nothing on it can be lost. Any other branch is first tagged as
 # archive/<branch>, the tag is verified on origin, and only then is the branch
@@ -11,7 +11,7 @@ name: Archive branches
 # that pushed the list are never touched.
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main, 'claude/**', 'codex/**', 'copilot/**', 'gemini/**']
     paths: ['.github/archive-branches.txt']
   workflow_dispatch:
 
