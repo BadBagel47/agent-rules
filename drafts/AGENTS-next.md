@@ -34,7 +34,9 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
 - Example:
   - Too technical: "B-015 rättad i commit 0ee2489. Texturen filtreras med två utjämningspass över tre texlar. 250 tester passerar."
   - Right: "B-015 (Vintergatan gungar) – rättad och publicerad; gungandet bör ha minskat till ungefär en tredjedel. Inte provad på din telefon. Kvar för dig: dra runt himlen och säg om det är borta eller bara mindre."
-- **Manual steps for the user:** give everything needed, with direct links. Text to copy, paste or search for goes in its own code block, one per value; other information is clearly marked but not in code blocks.
+- **Manual steps for the user:** give everything needed. Every manual step starts with a clickable link to the exact page where it is done, not the service's start page. Where the address holds an account id or similar, use the service's own shortcut address (e.g. Cloudflare's https://dash.cloudflare.com/?to=/:account/… or a repo's own GitHub settings pages). If no direct link exists, write the click path step by step and say that there is no direct link.
+- **Copy blocks:** everything the user will copy, paste, type or search for (commands, values, names, addresses, codes, text for another session or service) goes in its own code block, one per value, never only in the running text. Other information is clearly marked but not in code blocks.
+- Before sending, check that every manual step has a direct link and every value to copy has its own code block, as with the check for technical details.
 - **Buttons** only for runs: when a run proposal is shown, offer the most likely replies (e.g. "Kör A", "Kör A rek", "Kör alla") as buttons if the environment has a tool for it, at most four. All other questions are plain text.
 - **"Regelkoll":** fetch the latest rules (and WEB.md in web projects), confirm the version and re-read them if they are newer. Then check your latest reply against the rules: rewrite it if it breaks them, otherwise say briefly that it follows them.
 

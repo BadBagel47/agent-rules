@@ -3,6 +3,7 @@
 # Changelog – global agent rules
 
 - Unreleased:
+  - Manual steps: each starts with a direct link to the exact page (shortcut addresses where account ids are involved, a written click path when no link exists); everything to copy, paste, type or search for goes in its own code block; both are checked before sending (AR-050).
   - Shared design has one owner: the base design, its themes and the playground are handled by the trythis-design session; projects propose changes there (AR-046).
   - No filler, but room for personality: the test is whether text could stand on any site; generic phrases, slogans, welcome texts, small labels above headings, corner text, repeated introductions, long descriptions of settings and filler emoji are left out, while the project's own tone, wit, illustrations and fitting emoji are welcome. These are defaults an agent may break with a reason. Nothing invented is fixed: needed reviews and quotes are clearly marked placeholders listed in the backlog; real numbers and visual elements with real information stay welcome (AR-047).
   - WEB.md: every project should have its own character (illustration, colour, type, tone, motion); the quality bar is about craft, not restraint; the base design is a foundation to build character on, not a ceiling (AR-048).
