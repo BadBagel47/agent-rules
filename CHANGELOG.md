@@ -1,5 +1,9 @@
 # Changelog – global agent rules
 
+- 1.18 (2026-12-16):
+  - Work economically with tokens, quality unchanged: one run at a time, helpers only for speed or large independent work, cheaper helper models for small clear tasks with review, targeted tests during work and the full suite before each push to main, screenshots only where the look changed, joint publishing of runs approved together; run proposals recommend the least costly model and level that keeps the quality; security review and checks are never cut (AR-051).
+  - Every question to the user gets a Q label, also outside run proposals, and questions are listed apart from manual steps and things to try; "Regelkoll" checks every rule that touches the reply (AR-052).
+  - Look it up first: before a manual step the agent fills in every value it can reach itself and sends the user to look only when it cannot, saying why; the check before sending covers it (AR-053).
 - 1.17 (2026-12-14):
   - Manual steps: each starts with a direct link to the exact page (shortcut addresses where account ids are involved, a written click path when no link exists); everything to copy, paste, type or search for goes in its own code block; both are checked before sending (AR-050).
   - Shared design has one owner: the base design, its themes and the playground are handled by the trythis-design session; projects propose changes there (AR-046).

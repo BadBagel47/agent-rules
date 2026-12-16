@@ -1,4 +1,4 @@
-# AGENT RULES, version 1.17 (2026-12-14)
+# AGENT RULES, version 1.18 (2026-12-16)
 
 Global agent rules (Swedish: *övergripande agentregler*) for all AI agents working in the user's GitHub repositories. This file is read every session. Two more files belong to the rules and are read when they apply:
 - **SETUP.md** – first session in a repo, a new rules version, conflicts with project rules, the adaptation plan and automatic merge.
@@ -33,10 +33,12 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
   - Too technical: "B-015 rättad i commit 0ee2489. Texturen filtreras med två utjämningspass över tre texlar. 250 tester passerar."
   - Right: "B-015 (Vintergatan gungar) – rättad och publicerad; gungandet bör ha minskat till ungefär en tredjedel. Inte provad på din telefon. Kvar för dig: dra runt himlen och säg om det är borta eller bara mindre."
 - **Manual steps for the user:** give everything needed. Every manual step starts with a clickable link to the exact page where it is done, not the service's start page. Where the address holds an account id or similar, use the service's own shortcut address (e.g. Cloudflare's https://dash.cloudflare.com/?to=/:account/… or a repo's own GitHub settings pages). If no direct link exists, write the click path step by step and say that there is no direct link.
+- **Look it up first:** before giving a manual step, look up every value you can reach yourself (files and settings in the repo, other repos you can read, public sources, APIs and tools you have) and fill it in. Send the user to look something up only when you cannot reach it, and say in one line why (e.g. it only shows in the Cloudflare dashboard). Never ask the user to copy a value from one place to another if you can read the source.
 - **Copy blocks:** everything the user will copy, paste, type or search for (commands, values, names, addresses, codes, text for another session or service) goes in its own code block, one per value, never only in the running text. Other information is clearly marked but not in code blocks.
-- Before sending, check that every manual step has a direct link and every value to copy has its own code block, as with the check for technical details.
+- Before sending, check that every manual step has a direct link, every value to copy has its own code block, and no step asks for something you could have looked up yourself, as with the check for technical details.
+- **Questions to the user** always get Q labels (series and rules under RUN PROPOSALS), also outside run proposals, e.g. in a list of open questions, and are listed apart from manual steps and things to try.
 - **Buttons** only for runs: when a run proposal is shown, offer the most likely replies (e.g. "Kör A", "Kör A rek", "Kör alla") as buttons if the environment has a tool for it, at most four. All other questions are plain text.
-- **"Regelkoll":** fetch the latest rules (and WEB.md in web projects), confirm the version and re-read them if they are newer. Then check your latest reply against the rules: rewrite it if it breaks them, otherwise say briefly that it follows them.
+- **"Regelkoll":** fetch the latest rules (and WEB.md in web projects), confirm the version and re-read them if they are newer. Then check your latest reply against every rule that touches it (REPLY FORMAT, RUN PROPOSALS and any other section that applies): rewrite it if it breaks them, otherwise say briefly that it follows them.
 
 ## 3. EVERY SESSION
 - Read this file at the start of every session: https://raw.githubusercontent.com/BadBagel47/agent-rules/main/AGENTS.md. If a link to the rules cannot be read, fetch the file from the repo BadBagel47/agent-rules via GitHub instead; if neither works, say so immediately.
@@ -58,11 +60,18 @@ Both are in BadBagel47/agent-rules: https://raw.githubusercontent.com/BadBagel47
 7. **Test builds instead:** if the user has chosen it for a project (a decision), or the project rules require the user's approval before main (e.g. a pull request the user must approve), the run produces a test build with a direct link and is published only when the user says so, e.g. "Publicera". The changes then stay on a branch with a preview, and automatic merge is not used. A pull request the agent may merge itself is just a way to reach main.
 8. If automatic publishing is missing or the publishing method is unknown: find out or ask, and suggest a one-time action that makes it possible.
 9. If work cannot be finished: first record in HANDOFF.md exactly where it stopped and how to continue, and push that. Then push the unfinished code to a work branch (with the agent's prefix, e.g. claude/…), never to main, with [wip] in the commit message so it is neither merged nor published.
-10. Conserve quota without sacrificing quality: read selectively and avoid unnecessary reruns. Speed is not a priority unless the user says so.
+10. Work economically with tokens, with quality unchanged; speed is not a priority unless the user says so:
+   - Read selectively, avoid unnecessary reruns and keep command output short.
+   - One run at a time in the same session. Parallel helpers (subagents, new sessions) only when the user wants speed or the work is large with fully independent parts, since each helper reads code, rules and context again.
+   - Small, clearly specified tasks may go to a cheaper helper model where the environment offers one; the main session reviews the result and runs the tests.
+   - During work, run only the tests the change touches; run the full suite once before each push to main. Take screenshots only where the look changed.
+   - Runs approved together may be published together after one full test run.
+   - Work that only saves time (e.g. a faster test suite) is not prioritised unless the user wants speed.
+   - The security review (4.4) and the checks before reporting are never cut to save tokens.
 
 ## 5. RUN PROPOSALS
 **Building the proposal**
-- Group items that can run together with the same model and level. Recommend model and level per group, only from what your own environment offers and the user can select there, never from other providers. In saved documents write a neutral level (e.g. strong or standard model, high or medium level); in the chat name your own models. Historical notes may keep model names.
+- Group items that can run together with the same model and level. Recommend model and level per group, only from what your own environment offers and the user can select there, never from other providers: the least costly that keeps the quality, and a stronger one where judgment matters (feel, interplay, security). In saved documents write a neutral level (e.g. strong or standard model, high or medium level); in the chat name your own models. Historical notes may keep model names.
 - First line: what the order is based on, e.g. "Prioriterat för: spelbart så snabbt som möjligt", "säkerhet och synliga fel först", "lätta fixar först". The user may change it, and the user's own priorities come first; a lasting choice is a decision.
 - Order by priority and dependencies. A group that builds on another says so on its heading line ("bygger på A") and comes after it.
 - Letters A, B, C … (after Z: AA, AB …), from A again every time the proposal is shown. Letters refer to the list most recently shown in your own chat.
