@@ -11,6 +11,7 @@ Proposals for changes to the global agent rules (AGENTS.md).
 | ID | Status | Description | Source |
 |---|---|---|---|
 | AR-041 | Förslag (parkerad 2026-12-11) | Sessions cannot always message each other: the auto mode classifier blocked a status reply from agent-rules to trythis-infra, although the owner allows such messages. Proposal: each repo adds an allow rule for the cross-session send_message tool to its committed Claude Code settings, so sessions can answer each other without being stopped. Only sessions with a single repo read those settings; the rule grants no other access. Parked by the owner. | Owner via agent-rules session, 2026-12-11 |
+| AR-054 | I utkast | WEB.md: centred elements on the page follow the optical centre where it applies (the user). New point 10: blocks meant to look centred sit a little above the mathematical middle (about 5–10 % of the free height); asymmetric shapes (play triangle, arrow, chevron, icons with a heavy side) are balanced by visual weight; text flow, lists, grids and aligned edges keep their normal alignment; check visually. | User, 2026-12-22 |
 
 ## Published / declined
 
