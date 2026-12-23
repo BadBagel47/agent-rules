@@ -3,6 +3,7 @@
 # Changelog – global agent rules
 
 - Unreleased:
+  - "Direkt": a message that starts with "Direkt" is done at once without a run proposal (added to an ongoing run), still with an ID recorded as done and the usual verification and report; larger work, product decisions, shared resources and irreversible actions still stop for the user (AR-055).
   - WEB.md: elements meant to look centred follow the optical centre: blocks sit a little above the middle, asymmetric shapes such as a play triangle are balanced by visual weight; text flow, lists and grids keep their alignment (AR-054).
 - 1.18 (2026-12-16):
   - Work economically with tokens, quality unchanged: one run at a time, helpers only for speed or large independent work, cheaper helper models for small clear tasks with review, targeted tests during work and the full suite before each push to main, screenshots only where the look changed, joint publishing of runs approved together; run proposals recommend the least costly model and level that keeps the quality; security review and checks are never cut (AR-051).
