@@ -3,6 +3,7 @@
 # Changelog – global agent rules
 
 - Unreleased:
+  - Nothing is changed without a go-ahead, as a prominent rule: what the user describes (also during a run, also a report that a finished item still fails) is registered with an ID and waits; only "Kör" or "Direkt" lets the agent change code, and answering a question is not a go-ahead to run. "Regelkoll" also checks what was done since the last go-ahead, and a change made without one is reported, registered and kept or undone as the user chooses. The rules are re-read after a session is summarised. SETUP.md: each repo gets a Claude Code reminder of the rule on every user message (templates/claude-settings.json) (AR-056).
   - "Direkt": a message that starts with "Direkt" is done at once without a run proposal (added to an ongoing run), still with an ID recorded as done and the usual verification and report; larger work, product decisions, shared resources and irreversible actions still stop for the user (AR-055).
   - WEB.md: elements meant to look centred follow the optical centre: blocks sit a little above the middle, asymmetric shapes such as a play triangle are balanced by visual weight; text flow, lists and grids keep their alignment (AR-054).
 - 1.18 (2026-12-16):
