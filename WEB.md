@@ -130,3 +130,18 @@ The user wants every web interface to be of top professional quality. The style 
 - **Own design:** follows point 8.
 - **In both cases:** build with Chrome's Modern Web Guidance (https://developer.chrome.com/docs/modern-web-guidance) for how things are built, through the agent's skill or plugin for it when the environment has one, otherwise by reading the guides. It covers technique, not look, so it never changes the design. Target what works in all common browsers (Baseline "widely available") unless the project has decided otherwise, and give newer features a fallback. All points above apply; the base design already includes them.
 - **Until the base design exists:** say so, and let the user choose between their own design and waiting.
+
+## 10. Optical centre
+Something placed in the exact middle looks too low, and an asymmetric shape looks off-centre. Where an element is meant to look centred, place it at the optical centre, not the mathematical one.
+- **Vertically:** a block centred on a page or in a box (a start screen, an empty state, a dialog, a loading view, a lone illustration) sits a little above the middle, about 5–10 % of the free height.
+- **By visual weight:** shapes whose weight lies on one side are nudged toward balance, e.g. a play triangle slightly to the right inside its circle, an arrow or chevron slightly toward its point, an icon with a heavy side slightly away from it.
+- **Where it applies:** only to elements meant to look centred. Text flow, lists, grids and edges that line up with other content keep their normal alignment.
+- The right amount depends on the shape and size, so check it visually, as in point 4.
+
+```css
+/* Content centred a little above the middle of the screen */
+.center-stage { display: grid; place-items: center; min-height: 100dvh; padding-bottom: 8dvh; }
+
+/* Play triangle nudged toward its visual centre */
+.play svg { translate: 6% 0; }
+```
