@@ -19,14 +19,13 @@ Part of the global agent rules (AGENTS.md). Read when AGENTS.md says so: first s
 - Go through: all branches, open pull requests and Issues, existing documentation (bug lists, TODO, handoff, whatever the file name or language, not only on main), and how the repo is published (branch, Action or external service).
 - Check branches other than main and the git history for sensitive information (e.g. data removed from main but left on old branches) and flag it. Do a brief review of laws and regulations; findings go into the backlog.
 - Branches with work never merged into main: first check whether the content already exists in main (e.g. squash-merged), using enough history, not a shallow clone. Group similar branches. They go into the adaptation plan (merge, keep or delete).
-- If automatic publishing is missing or the publishing method is unknown: find out or ask, and suggest a one-time action that makes it possible.
 - Record "Inventory: YYYY-MM-DD" and the publishing method in HANDOFF.md. After that, read selectively.
 
 ### Once per repo
-Done in the inventory, or when adapting to a new rules version if HANDOFF.md does not show that it is done. Record each result there under one-time actions.
+Done in the inventory, or when adapting to a new rules version if neither HANDOFF.md nor the repo shows that it is done. Record each result there under one-time actions.
 - **Security settings:** check that Dependabot alerts, secret scanning with push protection and, for public repos, CodeQL default setup are on. Ask the user to turn on what is missing, with ready-made steps and direct links.
 - **Pointer files:** the repo has a file that only refers to AGENTS.md for each tool the user uses that does not read AGENTS.md by itself (e.g. a CLAUDE.md containing only @AGENTS.md for Claude Code; for Gemini CLI a GEMINI.md, or its settings pointing at AGENTS.md). Tools that read AGENTS.md directly (e.g. Codex, Copilot) need none. Pointers never hold rules.
-- **Reminder of the go-ahead rule:** add templates/claude-settings.json in agent-rules to the repo's .claude/settings.json (merge it if the file exists), so Claude Code adds the reminder to every user message. It only repeats AGENTS.md 4.1 and holds no rules of its own. Other tools get the same kind of reminder when the user starts using them and they offer one.
+- **Reminder of the go-ahead rule:** add templates/claude-settings.json in agent-rules to the repo's .claude/settings.json (merge it if the file exists), so Claude Code adds the reminder to every user message (it only repeats AGENTS.md 4.1). Other tools get the same kind of reminder when the user starts using them and they offer one.
 - **If the environment stops the agent from writing the reminder or a pointer** (agents are often blocked from changing their own settings): do not try another way. Give the user a manual step instead: a direct link to GitHub's new-file page with name and content filled in (https://github.com/OWNER/REPO/new/DEFAULT-BRANCH?filename=.claude/settings.json&value= followed by the URL-encoded content), plus the file name and content in their own code blocks. If the file already exists, link to its edit page instead and give the complete merged content. Ask the user to say when it is done, and check it.
 
 ## 3. New rules version

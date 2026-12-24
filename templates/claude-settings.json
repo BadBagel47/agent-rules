@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf '%s\\n' 'Agent rules reminder (AGENTS.md 4.1): what the user describes is not a go-ahead. Register it in the backlog with an ID, reply with the ID and wait. Change code only after \"Kör\" for a run or a message starting with \"Direkt\". Answering a question (e.g. \"Q2 rek\") is not a go-ahead to run.'"
+            "command": "printf '%s\\n' 'Agent rules reminder (AGENTS.md 4.1): what the user describes is not a go-ahead. Register it in the backlog with an ID, reply with the ID and wait. Change code only after \"Kör\" for a run or an adaptation plan, or a message starting with \"Direkt\". Answering a question (e.g. \"Q2 rek\") is not a go-ahead to run.'"
           }
         ]
       }
