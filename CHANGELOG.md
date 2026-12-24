@@ -1,5 +1,8 @@
 # Changelog – global agent rules
 
+- 1.21 (2026-12-24):
+  - Inflik: the agent briefly points out what it notices while working (instructions that do not add up, conflicts with decisions, better ways), at most one per reply, never stopping work; before "Kör" it becomes a Q question, after "Kör" it goes into the report and backlog. The agent's own suggestions get the status "Agentens förslag", are listed separately in run proposals without letters and are never included in "Kör alla" (AR-058).
+  - Structure review, meaning unchanged: section numbers kept; shared resources are in 7 and manual steps in 8; the go-ahead rule stands once (4.1); one check list before sending (2); SETUP.md gathers what is done once per repo (security settings, pointer files, go-ahead reminder), also for repos whose inventory is already done (AR-059).
 - 1.20 (2026-12-24):
   - SETUP.md: if the environment stops the agent from writing the reminder settings file (or a pointer file), the agent gives the user a direct GitHub link with the file name and content filled in, plus both in copy blocks, and checks the result (AR-057).
 - 1.19 (2026-12-23):
