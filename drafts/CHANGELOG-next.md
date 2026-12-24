@@ -1,0 +1,76 @@
+> **DRAFT – NOT IN EFFECT.** The changelog in effect is [CHANGELOG.md](../CHANGELOG.md).
+
+# Changelog – global agent rules
+
+- Unreleased:
+  - Inflik: the agent briefly points out what it notices while working (instructions that do not add up, conflicts with decisions, better ways), at most one per reply, never stopping work; before "Kör" it becomes a Q question, after "Kör" it goes into the report and backlog. The agent's own suggestions get the status "Agentens förslag", are listed separately in run proposals without letters and are never included in "Kör alla" (AR-058).
+- 1.20 (2026-12-24):
+  - SETUP.md: if the environment stops the agent from writing the reminder settings file (or a pointer file), the agent gives the user a direct GitHub link with the file name and content filled in, plus both in copy blocks, and checks the result (AR-057).
+- 1.19 (2026-12-23):
+  - Nothing is changed without a go-ahead, as a prominent rule: what the user describes (also during a run, also a report that a finished item still fails) is registered with an ID and waits; only "Kör" or "Direkt" lets the agent change code, and answering a question is not a go-ahead to run. "Regelkoll" also checks what was done since the last go-ahead, and a change made without one is reported, registered and kept or undone as the user chooses. The rules are re-read after a session is summarised, and a long session suggests continuing in a new one at a natural stop. SETUP.md: each repo gets a Claude Code reminder of the rule on every user message (templates/claude-settings.json) (AR-056).
+  - "Direkt": a message that starts with "Direkt" is done at once without a run proposal (added to an ongoing run), still with an ID recorded as done and the usual verification and report; larger work, product decisions, shared resources and irreversible actions still stop for the user (AR-055).
+  - WEB.md: elements meant to look centred follow the optical centre: blocks sit a little above the middle, asymmetric shapes such as a play triangle are balanced by visual weight; text flow, lists and grids keep their alignment (AR-054).
+- 1.18 (2026-12-16):
+  - Work economically with tokens, quality unchanged: one run at a time, helpers only for speed or large independent work, cheaper helper models for small clear tasks with review, targeted tests during work and the full suite before each push to main, screenshots only where the look changed, joint publishing of runs approved together; run proposals recommend the least costly model and level that keeps the quality; security review and checks are never cut (AR-051).
+  - Every question to the user gets a Q label, also outside run proposals, and questions are listed apart from manual steps and things to try; "Regelkoll" checks every rule that touches the reply (AR-052).
+  - Look it up first: before a manual step the agent fills in every value it can reach itself and sends the user to look only when it cannot, saying why; the check before sending covers it (AR-053).
+- 1.17 (2026-12-14):
+  - Manual steps: each starts with a direct link to the exact page (shortcut addresses where account ids are involved, a written click path when no link exists); everything to copy, paste, type or search for goes in its own code block; both are checked before sending (AR-050).
+  - Shared design has one owner: the base design, its themes and the playground are handled by the trythis-design session; projects propose changes there (AR-046).
+  - No filler, but room for personality: the test is whether text could stand on any site; generic phrases, slogans, welcome texts, small labels above headings, corner text, repeated introductions, long descriptions of settings and filler emoji are left out, while the project's own tone, wit, illustrations and fitting emoji are welcome. These are defaults an agent may break with a reason. Nothing invented is fixed: needed reviews and quotes are clearly marked placeholders listed in the backlog; real numbers and visual elements with real information stay welcome (AR-047).
+  - WEB.md: every project should have its own character (illustration, colour, type, tone, motion); the quality bar is about craft, not restraint; the base design is a foundation to build character on, not a ceiling (AR-048).
+  - Several AI providers: each tool's work branches use its own prefix (claude/, codex/, copilot/, gemini/ …), and the auto-merge and archive templates accept them; a repo adds a new tool's prefix to its auto-merge workflow when that tool starts working there. SETUP.md: a repo has pointer files only for the tools the user uses that do not read AGENTS.md, and pointers never hold rules. An agent that cannot reach the trythis-infra or trythis-design session gives the user the question as ready text to pass on (AR-049).
+- 1.16 (2026-12-12):
+  - WEB.md: arrows and symbols in interface text (→ › • × ✓ …) must look centred on the text: prefer an SVG icon, otherwise nudge the character vertically and check in the fonts actually used, on Android and iPhone; meaningful symbols get a text alternative (AR-042).
+  - WEB.md: common web fixes as new points: text centred in badges and buttons; numbers of equal width, number and unit kept together, hyphenation of long words; no zoom when tapping text fields, full height with dvh, notches and the home bar (full-screen pages only), hover only with a mouse, right keyboard and autofill, browser bar colour and dark mode, no text selection on long press of buttons; tap targets of about 44 px and reduced motion (projects with animations only) (AR-043).
+  - WEB.md: new point on professional UI and UX: a quality bar independent of style (hierarchy, spacing, typography, contrast, consistency, all states, feedback, forms, wording, responsive, speed, purposeful modern animation wherever it helps the user), a design direction proposed for the user to choose when none exists, and a screenshot review before reporting; existing views are not redesigned without a go-ahead (AR-044).
+  - WEB.md: each web project chooses once between the user's shared base design (linked at a fixed version from a shared address) and its own design; both are built with Chrome's Modern Web Guidance, which covers technique, not look; shared themes such as the glass theme are variants in the same design repo (AR-045).
+- 1.15 (2026-12-11):
+  - Security: before publishing a change that touches logins, keys, admin pages, access rules or user data, the agent does a short security review of it and reports the result; GitHub security alerts are read at session start; SETUP.md: the repo's security settings (Dependabot alerts, secret scanning with push protection, CodeQL for public repos) are checked once per repo (AR-039).
+  - Shared infrastructure (everything shared between projects or set at account level: the user's domains, DNS, Cloudflare, shared hosting and cloud accounts, account-level tokens and shared keys, settings for several repos) is handled by the trythis-infra session; other projects ask there first, and keep handling resources only they use (AR-040).
+  - Language rule made its own prominent point: always answer in Swedish, also when everything read is in English and after a long session or a summary (AR-038).
+  - WEB.md: Claude artifacts and example pages are design references, not the source of a theme; use the shared theme repo if it exists, otherwise ask before making a one-time copy and record its origin in HANDOFF.md (AR-037).
+- 1.14 (2026-11-18):
+  - From the simulation: repos may extend the auto-merge template with checks before the merge; "Pending adaptation" triggers SETUP.md; old fully merged work branches are removed at session start (archive template deletes merged branches without a tag and can be triggered from a claude/ branch) (AR-036).
+  - Slimmed rules with unchanged meaning: AGENTS.md holds what is needed every session (about 3,100 words instead of 5,000); setup, inventory, new versions, the adaptation plan and automatic merge moved to SETUP.md, read only when needed; each rule in one place (AR-032).
+- 1.13 (2026-11-18):
+  - Review of the whole draft: unfinished code goes to a work branch, never main; a broken site is restored with a revert commit; groups not yet investigated are investigated before they start; "Regelkoll" also re-reads WEB.md; automatic merge wording aligned with test builds (AR-035).
+  - New WEB.md with web basics (no blue tap highlight, focus ring only for keyboard, own SVG arrow in dropdown menus), read only in web projects; one line in AGENTS.md points to it. Web basics are never applied without the user's go-ahead; changes to WEB.md get a new rules version (AR-034).
+- 1.12 (2026-11-17):
+  - From the simulation: projects with fixed question series keep labels in the saved proposal; equivalent statuses for "Pågår" count; only a pull request the user must approve means test builds (AR-033).
+  - "Pågår" marks state the branch or session and are removed when done, parked or stopped; the saved run proposal is a snapshot; an agent only changes its own repo; a backlog tool named in the project's AGENTS.md is used (AR-031).
+  - IDs from other repos are written with the repo name in front; the repo's own IDs stay short; renamed repos keep the old name as an alias (AR-030).
+  - Run proposals gathered in their own section (RUN PROPOSALS), shorter and ordered as the agent works; fixed conflicts: "Kör alla" with open questions asks once, question labels are per chat, answers are recorded as decisions, groups building on something not ready are not ready, file names allowed for manual steps, the ten-line limit applies to result reports only (AR-029).
+  - Buttons only for runs; other questions as plain text (AR-025).
+  - At most about five questions per proposal, only for the top groups; the rest are saved and shown later, never skipped (AR-027).
+  - Run proposals start with a line stating what the order is based on; dependencies between groups are shown ("bygger på A") and respected (AR-028).
+  - Questions in run proposals get fixed labels Q1, Q2 … that do not follow group letters; lowest free number; project series take precedence (AR-026).
+- 1.11 (2026-11-17): Choices are shown as buttons when the environment supports it, otherwise as code blocks (AR-024).
+- 1.10 (2026-11-17):
+  - New REPLY FORMAT section near the top: plain words, no hashes/file names/metrics, report template of about ten lines, self-check before sending, before/after example (AR-021).
+  - Command "Regelkoll": confirm/re-read the latest rules and check the latest reply against them (AR-022).
+  - Open decisions are listed as questions with recommendations before a run; groups without a recommendation wait for an answer; "rek" approves the recommendations; plain "Kör" with open questions leads to a short question; new big decisions during a run stop that item (AR-023).
+- 1.9 (2026-11-15):
+  - Several agents in the same repo: "Pågår" marks, IDs pushed at once, rejected pushes are re-fetched and re-tested, letters refer to the own chat (AR-014).
+  - Unfinished work is pushed with [wip] and skipped by the auto-merge template, which repos update (AR-015).
+  - Deleting tracked files within approved work is covered by the go-ahead; untracked files, force push and rewritten history need an explicit yes (AR-016).
+  - A broken published site is restored at once (AR-017). Commits only as clickable links (AR-018). Version example written as vX.Y (AR-019).
+  - Run groups continue with AA, AB after Z; at most ten groups are shown at a time, and "Kör alla" covers only those shown (AR-020).
+- 1.8 (2026-11-15): If HANDOFF.md states a newer rules version than the agent has loaded (e.g. another agent updated the repo), the agent re-reads the rules and never changes the version note back (AR-013).
+- 1.7 (2026-11-14): The prefix claude/ is only for temporary work branches; branches with a lasting purpose (test, preview, release) must never use it, so they are not merged automatically (AR-012).
+- 1.6 (2026-11-13): Reports avoid technical details the user does not need (hashes, metrics, file names, internals) and state verification in plain words (AR-011).
+- 1.5 (2026-11-13): Run proposals: each ID line says what will be done and what it gives, not only the problem; also for single-ID groups (AR-010).
+- 1.4 (2026-11-12): Inventory first makes sure every remote branch is visible (AR-006). Template templates/archive-branches.yml for tagging branches before deletion when the agent cannot create tags (AR-007). Proposals to the rules get the ID prefix AR- (AR-008). Changelog moved to CHANGELOG.md and the rule-maintenance workflow to MAINTAINING.md, so AGENTS.md is shorter (AR-009).
+- 1.3 (2026-11-12): Safety principle at the top: nothing may be lost, irreversible actions need an explicit yes, unclear answers mean the safest option (AR-004). On conflicts, safe and independent changes required by the rules are done directly; the rest waits for the adaptation plan (AR-005).
+- 1.2 (2026-11-12): Exception for the agent-rules repo itself (AR-003); the confirmation line also states the version the repo followed before (AR-002); adaptation plan items are referred to as "punkt 1.1" in the chat (AR-001).
+- 1.1 (2026-11-12):
+  - Terms: global agent rules and project rules. Project rules live in the project's AGENTS.md below the reference (existing ones in HANDOFF.md may stay if linked); more specific project rules are kept; changes to them need approval.
+  - Adaptation plan with numbered items that can be approved or stopped individually; conflicting project rules shown with a recommendation; recorded decisions are not raised again.
+  - Inventory: fixed "Inventory" line, all branches (with enough history), PRs, Issues, publishing method, sensitive information and laws and regulations.
+  - Documentation: HANDOFF.md is current state (short log allowed) with a Decisions section; other documents, decision documents and separate bug/feature lists may be linked; HANDOFF.md and the backlog in root or docs/.
+  - Run groups: letters always from A for the latest list; parked items excluded from broad go-aheads; already done items reported separately; neutral model levels in saved documents.
+  - Publishing: changes published and verified after a run by default; optional test builds approved with "Publicera"; no automatic merge where review is required.
+  - Language: working documents accept Swedish and English without translation; existing product language is the project language.
+  - New: one-time actions to remove recurring manual steps; laws and regulations (Sweden and EU); check tools and permissions at start; never claim more than verified; IDs in chat with a short explanation.
+  - Rule changes go through a draft and a backlog (BACKLOG.md) and are published only on the user's explicit request; major versions only when existing content must be changed.
+- 1.0 (2026-11-11): First version.
