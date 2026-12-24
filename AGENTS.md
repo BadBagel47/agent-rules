@@ -1,4 +1,4 @@
-# AGENT RULES, version 1.19 (2026-12-23)
+# AGENT RULES, version 1.20 (2026-12-24)
 
 Global agent rules (Swedish: *övergripande agentregler*) for all AI agents working in the user's GitHub repositories. This file is read every session. Two more files belong to the rules and are read when they apply:
 - **SETUP.md** – first session in a repo, a new rules version, conflicts with project rules, the adaptation plan and automatic merge.

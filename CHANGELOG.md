@@ -1,5 +1,7 @@
 # Changelog – global agent rules
 
+- 1.20 (2026-12-24):
+  - SETUP.md: if the environment stops the agent from writing the reminder settings file (or a pointer file), the agent gives the user a direct GitHub link with the file name and content filled in, plus both in copy blocks, and checks the result (AR-057).
 - 1.19 (2026-12-23):
   - Nothing is changed without a go-ahead, as a prominent rule: what the user describes (also during a run, also a report that a finished item still fails) is registered with an ID and waits; only "Kör" or "Direkt" lets the agent change code, and answering a question is not a go-ahead to run. "Regelkoll" also checks what was done since the last go-ahead, and a change made without one is reported, registered and kept or undone as the user chooses. The rules are re-read after a session is summarised, and a long session suggests continuing in a new one at a natural stop. SETUP.md: each repo gets a Claude Code reminder of the rule on every user message (templates/claude-settings.json) (AR-056).
   - "Direkt": a message that starts with "Direkt" is done at once without a run proposal (added to an ongoing run), still with an ID recorded as done and the usual verification and report; larger work, product decisions, shared resources and irreversible actions still stop for the user (AR-055).
