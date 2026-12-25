@@ -11,6 +11,7 @@ Proposals for changes to the global agent rules (AGENTS.md).
 | ID | Status | Description | Source |
 |---|---|---|---|
 | AR-041 | Förslag (parkerad 2026-12-11) | Sessions cannot always message each other: the auto mode classifier blocked a status reply from agent-rules to trythis-infra, although the owner allows such messages. Proposal: each repo adds an allow rule for the cross-session send_message tool to its committed Claude Code settings, so sessions can answer each other without being stopped. Only sessions with a single repo read those settings; the rule grants no other access. Parked by the owner. | Owner via agent-rules session, 2026-12-11 |
+| AR-060 | Förslag | The rules make every agent try to write the go-ahead reminder to the repo's .claude/settings.json, which auto mode's safety check stops as [Undermining Oversight] (fyriskaos 2026-12-24, redipod 2026-12-25): the agent changes its own settings, with content fetched from the internet. Proposal for SETUP.md "Once per repo": the agent does not try, but gives the user the ready GitHub link at once, since a hook in the agent's own settings is the user's to add; documentation changes are done in a command of their own, so that a stop does not take them along. | Agent, after the user's question 2026-12-25 |
 
 ## Published / declined
 
