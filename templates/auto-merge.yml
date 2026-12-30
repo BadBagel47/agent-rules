@@ -15,6 +15,9 @@ permissions:
 concurrency:
   group: auto-merge-main
   cancel-in-progress: false
+  # Let every run wait its turn. By default a new push, even a [wip] one,
+  # cancels the run that is already waiting, and its work stays unmerged.
+  queue: max
 
 jobs:
   merge:
@@ -27,15 +30,24 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # Merge exactly the commit that started this run, never the branch as it is
+      # now: unfinished work may have been pushed after it. Later finished
+      # commits have runs of their own.
       - name: Merge agent branch into main
+        id: merge
         run: |
+          if git merge-base --is-ancestor "$GITHUB_SHA" HEAD; then
+            echo "Already in main, nothing to merge."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "${GITHUB_REF_NAME}"
-          git merge --no-edit "origin/${GITHUB_REF_NAME}"
+          git merge --no-edit -m "Merge ${GITHUB_REF_NAME} into main" "$GITHUB_SHA"
           git push origin main
+          echo "merged=true" >> "$GITHUB_OUTPUT"
 
       - name: Trigger GitHub Pages build
+        if: steps.merge.outputs.merged == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,5 +1,9 @@
 # Changelog – global agent rules
 
+- 1.22 (2026-12-30):
+  - Automatic merge: two faults fixed in templates/auto-merge.yml. Every run now waits its turn (`queue: max`) instead of being cancelled by a newer push, and each run merges exactly the commit that started it, so unfinished work pushed afterwards does not reach main. Repos that use the template update their file (AR-061).
+  - The go-ahead reminder is in the user's personal preferences in Claude instead of a settings file per repo, which the environment stopped agents from writing; files already added may stay (AR-060).
+  - Save GitHub Actions minutes: push when an item is done and mark intermediate pushes [wip]; no double checks, no tests for Markdown-only changes, cached test browsers in repos with automatic merge (AR-062).
 - 1.21 (2026-12-24):
   - Inflik: the agent briefly points out what it notices while working (instructions that do not add up, conflicts with decisions, better ways), at most one per reply, never stopping work; before "Kör" it becomes a Q question, after "Kör" it goes into the report and backlog. The agent's own suggestions get the status "Agentens förslag", are listed separately in run proposals without letters and are never included in "Kör alla" (AR-058).
   - Structure review, meaning unchanged: section numbers kept; shared resources are in 7 and manual steps in 8; the go-ahead rule stands once (4.1); one check list before sending (2); SETUP.md gathers what is done once per repo (security settings, pointer files, go-ahead reminder), also for repos whose inventory is already done (AR-059).

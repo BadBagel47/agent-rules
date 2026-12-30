@@ -1,4 +1,4 @@
-# AGENT RULES, version 1.21 (2026-12-24)
+# AGENT RULES, version 1.22 (2026-12-30)
 
 Global agent rules (Swedish: *övergripande agentregler*) for all AI agents working in the user's GitHub repositories. This file is read every session. Two more files belong to the rules and are read when they apply:
 - **SETUP.md** – first session in a repo, a new rules version, conflicts with project rules, the adaptation plan and automatic merge: https://raw.githubusercontent.com/BadBagel47/agent-rules/main/SETUP.md
@@ -68,6 +68,7 @@ Global agent rules (Swedish: *övergripande agentregler*) for all AI agents work
     - One run at a time in the same session. Parallel helpers (subagents, new sessions) only when the user wants speed or the work is large with fully independent parts, since each helper reads code, rules and context again.
     - Small, clearly specified tasks may go to a cheaper helper model where the environment offers one; the main session reviews the result and runs the tests.
     - During work, run only the tests the change touches; run the full suite once before each push to main. Take screenshots only where the look changed. Runs approved together may be published together after one full test run.
+    - Push when an item is done. Intermediate pushes to a work branch are marked [wip]: automatic merge skips them, and a skipped job uses none of the account's GitHub Actions minutes.
     - Work that only saves time (e.g. a faster test suite) is not prioritised unless the user wants speed.
     - The security review (4.4) and the checks before reporting are never cut to save tokens.
 10. **Inflik:** when, while working, you notice something that matters for quality, cost, risk or later work, say so in one short note marked "Inflik:", with what, why and a recommendation. Examples: an instruction that does not add up, such as a game rule that clashes with another detail; a conflict with an earlier decision; a simpler or better way.
