@@ -23,6 +23,7 @@ Part of the global agent rules (AGENTS.md). Read when AGENTS.md says so: first s
 Done in the inventory, or when adapting to a new rules version if neither HANDOFF.md nor the repo shows that it is done. Record each result there under one-time actions.
 - **Security settings:** check that Dependabot alerts, secret scanning with push protection and, for public repos, CodeQL default setup are on. Ask the user to turn on what is missing, with ready-made steps and direct links.
 - **Pointer files:** the repo has a file that only refers to AGENTS.md for each tool the user uses that does not read AGENTS.md by itself (e.g. a CLAUDE.md containing only @AGENTS.md for Claude Code; for Gemini CLI a GEMINI.md, or its settings pointing at AGENTS.md). Tools that read AGENTS.md directly (e.g. Codex, Copilot) need none. Pointers never hold rules.
+- **Done items:** move the done and declined items in the backlog to BACKLOG-DONE.md (AGENTS.md 6), word for word, in a commit of their own, and check that every ID is still in one of the files. It is done directly, without asking, since text only changes place. A history file or backlog tool the repo already has for this is kept and used instead. At the same time, move older entries in HANDOFF.md to a log document if it has grown into a log; decisions stay.
 - **If the environment stops the agent from writing a pointer:** do not try another way. Give the user a manual step instead: a direct link to GitHub's new-file page with name and content filled in (https://github.com/OWNER/REPO/new/DEFAULT-BRANCH?filename=CLAUDE.md&value= followed by the URL-encoded content), plus the file name and content in their own code blocks. Ask the user to say when it is done, and check it.
 - **Reminder of the go-ahead rule:** it is in the user's personal preferences in Claude, which reach every session, so the repo needs no file for it. Do not add a reminder to .claude/settings.json; the environment stops agents from changing their own settings. One that is already there may stay. If the user wants a stronger reminder in a certain repo, the content is in templates/claude-settings.json in agent-rules and the user adds it with a link as above.
 
@@ -44,9 +45,9 @@ Done in the inventory, or when adapting to a new rules version if neither HANDOF
 - Example:
   - **1 – Regelfiler**
     - 1.1 ⚠️ Lägg hänvisningen överst i AGENTS.md och ta bort regler som dubblerar agentreglerna; övriga projektregler behålls
-    - 1.2 Lägg till prioritet, klar-sektion och körförslag i BACKLOG.md
+    - 1.2 Lägg till prioritet och körförslag i BACKLOG.md
   - **2 – Projektregler som krockar med de övergripande agentreglerna**
-    - 2.1 Lösta buggar – projektregel: raderas; agentregel: flyttas till klar-sektion. Rekommendation: agentregeln (historiken bevaras)
+    - 2.1 Lösta buggar – projektregel: raderas; agentregel: flyttas till BACKLOG-DONE.md. Rekommendation: agentregeln (historiken bevaras)
 
 ## 5. Automatic merge to main
 - Needed when the agent can only push to its own branch. Not used when the project rules require the user's approval before main (then open a pull request and give the user a direct link) or when the project uses test builds. A pull request the agent may merge itself does not count as such a requirement.

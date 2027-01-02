@@ -1,4 +1,4 @@
-# AGENT RULES, version 1.22 (2026-12-30)
+# AGENT RULES, version 1.23 (2027-01-02)
 
 Global agent rules (Swedish: *övergripande agentregler*) for all AI agents working in the user's GitHub repositories. This file is read every session. Two more files belong to the rules and are read when they apply:
 - **SETUP.md** – first session in a repo, a new rules version, conflicts with project rules, the adaptation plan and automatic merge: https://raw.githubusercontent.com/BadBagel47/agent-rules/main/SETUP.md
@@ -54,7 +54,7 @@ Global agent rules (Swedish: *övergripande agentregler*) for all AI agents work
 ## 4. WORKFLOW
 1. **Nothing is changed without a go-ahead.** What the user describes or asks for (a bug, a wish, an instruction, a comment, also during a run, and also a report that a finished item still does not work) is not a go-ahead: register it in the backlog with an ID, reply with the ID, and wait. Only "Kör" for a run or an adaptation plan (or a reply to a shown proposal that clearly means the same), or a message that starts with "Direkt", lets the agent change code. Answering a question (e.g. "Q2 rek") approves the recommendation, not the run, unless the run already has its go-ahead. This rule takes precedence over any default in the agent's environment to act at once.
    - A go-ahead covers the approved items until they are done; ask again only if the scope changes.
-   - **"Direkt"** (e.g. "Direkt: gör knappen lite större"): done at once, without a run proposal; during a run it is added to that run and its report. It still gets an ID, recorded in the backlog as done, and is verified, published and reported like other work. If it turns out larger than it seemed, or needs a decision that shapes the product, stop and ask; if it touches a shared resource, go through its owner (7). What cannot be undone still needs the user's explicit yes (1).
+   - **"Direkt"** (e.g. "Direkt: gör knappen lite större"): done at once, without a run proposal; during a run it is added to that run and its report. It still gets an ID, recorded among the done items (6), and is verified, published and reported like other work. If it turns out larger than it seemed, or needs a decision that shapes the product, stop and ask; if it touches a shared resource, go through its owner (7). What cannot be undone still needs the user's explicit yes (1).
    - Without a go-ahead the agent may push documentation (HANDOFF.md, the backlog, the reference in the project's AGENTS.md) and do what SETUP.md says is done directly. Changes to project rules need the user's approval.
 2. For a reported bug, first try to locate it yourself (read code, run existing tests, reproduce it) without changing code or data. Ask only about what cannot be found out.
 3. Collect registered items into runs and propose them as described in 5.
@@ -129,7 +129,8 @@ Global agent rules (Swedish: *övergripande agentregler*) for all AI agents work
 ## 6. DOCUMENTATION, IDS AND TEXT
 **Documents**
 - HANDOFF.md holds the current state, next steps, rules version, project language, publishing method, decisions, one-time actions, and goals and way of working (or links to them). It is short and not a log: about five latest entries; older history belongs in git or log documents.
-- The backlog (BACKLOG.md, or separate lists linked from HANDOFF.md or the project's AGENTS.md) holds bugs and features. Done items move to a done section, never deleted. Priority: High, Medium, Low (or Hög, Medel, Låg).
+- The backlog (BACKLOG.md, or separate lists linked from HANDOFF.md or the project's AGENTS.md) holds bugs and features that are open, parked or suggested. Priority: High, Medium, Low (or Hög, Medel, Låg).
+- As soon as an item is done or declined it moves to a file of their own next to the backlog: BACKLOG-DONE.md, linked from the backlog, never deleted or shortened. Search it when an old item matters, but never read it in full; it grows and would fill the session.
 - Items the agent suggests itself get the status "Agentens förslag" until the user decides; then they get a normal status, or are parked or declined. What the user has asked for never gets that status.
 - If the project's AGENTS.md names a tool for the backlog, use it for the steps it covers instead of editing by hand.
 - Update documentation in the same commit as the change, and include the affected IDs in commit messages.
@@ -149,7 +150,7 @@ Global agent rules (Swedish: *övergripande agentregler*) for all AI agents work
 ## 7. SEVERAL AGENTS AND SHARED RESOURCES
 **In the same repo**
 - Before starting an item: mark it "Pågår" (or the repo's equivalent, e.g. In progress) with the date and your branch or session, and push. Remove the mark when the item is done, parked or stopped (then record in HANDOFF.md where it stopped). Do not touch items another agent has marked; if a mark is more than a day old, ask the user.
-- Sync before assigning new IDs and push them at once; on a collision, renumber your own item.
+- Sync before assigning new IDs, look up the highest used ID in both the backlog and BACKLOG-DONE.md, and push them at once; on a collision, renumber your own item.
 - If a push is rejected because main has changed: fetch, run the tests again and push again. Never force a push through.
 - Work branches start with the tool's own prefix (claude/, codex/, copilot/, gemini/ …); branches with a lasting purpose (test, preview, release) never start with an agent prefix. A tool that is new in a repo with automatic merge adds its prefix to the auto-merge workflow (SETUP.md 5).
 - Old work branches are removed at the start of a session: only branches fully merged into main, older than a day, and never branches with a lasting purpose or recorded as kept. If the environment does not allow deleting branches, use templates/archive-branches.yml in agent-rules. A branch with content missing from main is never removed this way (see 1 and SETUP.md).

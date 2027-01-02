@@ -8,6 +8,7 @@ Global agent rules for AI coding agents working in BadBagel47's repositories. Ru
 - `WEB.md` – web basics, read only in web projects
 - `CHANGELOG.md` – what changed in each version
 - `BACKLOG.md` – proposals for changes to the rules (IDs AR-001 …)
+- `BACKLOG-DONE.md` – published and declined proposals
 - `MAINTAINING.md` – how rule changes are drafted and published
 - `drafts/` – collected, not yet published changes (not in effect; only exists while changes are pending)
 - `versions/` – archived earlier versions of the rules

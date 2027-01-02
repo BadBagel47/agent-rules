@@ -1,5 +1,7 @@
 # Changelog – global agent rules
 
+- 1.23 (2027-01-02):
+  - Done and declined backlog items are in a file of their own, BACKLOG-DONE.md, which is searched but never read in full, so that sessions in large projects cost less. Agents move the existing ones once per repo without asking, word for word; IDs are looked up in both files (AR-063).
 - 1.22 (2026-12-30):
   - Automatic merge: two faults fixed in templates/auto-merge.yml. Every run now waits its turn (`queue: max`) instead of being cancelled by a newer push, and each run merges exactly the commit that started it, so unfinished work pushed afterwards does not reach main. Repos that use the template update their file (AR-061).
   - The go-ahead reminder is in the user's personal preferences in Claude instead of a settings file per repo, which the environment stopped agents from writing; files already added may stay (AR-060).

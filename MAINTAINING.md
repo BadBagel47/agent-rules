@@ -12,7 +12,7 @@ Applies only when working in BadBagel47/agent-rules.
      - X (major) when existing content in repos must be changed, moved or removed, e.g. new file structure or new ID system.
      - Y (minor) for clarifications and additions, including new sections or notes that are only added.
   3. In CHANGELOG.md, replace "Unreleased" with a line: version, date and a short description of what changed.
-  4. Mark the published proposals as Publicerad in BACKLOG.md with the version.
+  4. Mark the published proposals as Publicerad with the version and move them to BACKLOG-DONE.md.
   5. Delete the drafts.
 - SETUP.md and WEB.md are part of the rules: every change to them goes through the same backlog, draft (drafts/SETUP-next.md, drafts/WEB-next.md) and publication, gets a new rules version and is listed in CHANGELOG.md, so that repos notice it. Keep each rule in one place, and keep AGENTS.md to what is needed every session.
 - The rules are written in English. The user may describe the change in Swedish.
