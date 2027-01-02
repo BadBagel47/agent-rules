@@ -130,7 +130,7 @@ Global agent rules (Swedish: *övergripande agentregler*) for all AI agents work
 **Documents**
 - HANDOFF.md holds the current state, next steps, rules version, project language, publishing method, decisions, one-time actions, and goals and way of working (or links to them). It is short and not a log: about five latest entries; older history belongs in git or log documents.
 - The backlog (BACKLOG.md, or separate lists linked from HANDOFF.md or the project's AGENTS.md) holds bugs and features that are open, parked or suggested. Priority: High, Medium, Low (or Hög, Medel, Låg).
-- As soon as an item is done or declined it moves to a separate file next to the backlog: BACKLOG-DONE.md, linked from the backlog, never deleted or shortened. Search it when an old item matters, but never read it in full; it grows and would fill the session.
+- As soon as an item is done or declined it moves, with any details about it, to a separate file next to the backlog: BACKLOG-DONE.md, linked from the backlog, never deleted or shortened. Search it when an old item matters, but never read it in full; it grows and would fill the session.
 - Items the agent suggests itself get the status "Agentens förslag" until the user decides; then they get a normal status, or are parked or declined. What the user has asked for never gets that status.
 - If the project's AGENTS.md names a tool for the backlog, use it for the steps it covers instead of editing by hand.
 - Update documentation in the same commit as the change, and include the affected IDs in commit messages.
